@@ -1,0 +1,127 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright the Karst contributors. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A model of how much of the US population sits within a chosen round-trip latency of the AWS, Azure and Google Cloud locations where a Karst estavelle can run." />
+    <meta name="theme-color" content="#063b45" />
+    <title>Karst — Coverage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-shell">
+      <header class="nav">
+        <a class="brand" href="index.html#top" aria-label="Karst home"><img src="assets/karst_logo.png" alt="Karst — Explore, connect, secure" /></a>
+        <nav aria-label="Main navigation">
+          <a href="vpn-basics.html">VPN basics</a>
+          <a href="index.html#why">Why Karst</a>
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#mesh">Why a mesh</a>
+          <a href="index.html#components">Components</a>
+          <a href="index.html#clients">Clients</a>
+          <a href="scenarios.html">Scenarios</a>
+          <a href="performance.html">Performance</a>
+        </nav>
+        <a class="nav-link" href="https://github.com/karst-net/karst">View the project <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="main">
+        <section class="statement" id="top">
+          <p class="eyebrow"><span></span> estavelle reach, modeled</p>
+          <h2>Three clouds. One map of who's close.</h2>
+          <p>Karst can run an estavelle in AWS, Azure or Google Cloud, so the question for placement isn't which provider, it's which metro. This map puts every US location in Karst's cloud catalog on one map and shows how much of the 2020 population sits within a round-trip budget of the nearest one. Change the budget, the home connection or the providers, and the reach redraws.</p>
+        </section>
+
+        <section class="cov" aria-labelledby="cov-title">
+          <div class="cov-top">
+            <div>
+              <h3 class="cov-finding" id="cov-title" aria-live="polite">Measuring how much of the US is within reach</h3>
+              <p class="cov-lede" id="cov-lede">Every US metro with an AWS, Azure or Google Cloud location in Karst's catalog, and how much of the population sits within a round-trip budget of the nearest one.</p>
+            </div>
+            <div class="cov-figs" id="cov-figs"></div>
+          </div>
+
+          <div class="cov-bar">
+            <label class="cov-sel cov-range"><span>Latency budget <output id="cov-bval" for="cov-budget">10 ms</output></span><input type="range" id="cov-budget" min="2" max="40" step="1" value="10" /><span class="cov-ends"><span>2 ms</span><span>40 ms</span></span></label>
+            <label class="cov-sel cov-range"><span>Home connection <output id="cov-aval" for="cov-acc">1 ms, home fibre</output></span><input type="range" id="cov-acc" min="0.5" max="20" step="0.5" value="1" /><span class="cov-ends"><span>0.5 ms</span><span>20 ms</span></span></label>
+            <label class="cov-sel">Fibre route<select id="cov-route"><option value="1.5">1.5× straight line</option><option value="2" selected>2× straight line</option></select></label>
+            <div class="cov-grp" id="cov-provs"><span>Provider</span></div>
+            <div class="cov-grp" id="cov-layers"><span>Show</span></div>
+          </div>
+
+          <div class="cov-mbar">
+            <div class="cov-grp"><span>Metros</span><button class="cov-chip sm" id="cov-mall" type="button">All</button><button class="cov-chip sm" id="cov-mnone" type="button">None</button></div>
+            <div class="cov-metros" id="cov-metros"></div>
+          </div>
+
+          <div class="cov-fig" id="cov-fig">
+            <svg id="cov-map" role="img" aria-label="Map of modeled latency coverage from US cloud locations"></svg>
+            <div class="cov-msg" id="cov-msg">Loading map and population…</div>
+            <div class="cov-tip" id="cov-tip" hidden></div>
+          </div>
+
+          <div class="cov-key">
+            <span><svg width="16" height="12" aria-hidden="true"><rect width="16" height="12" rx="2" fill="var(--cov-reach)" /></svg>Within budget</span>
+            <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--cov-miss)" fill-opacity=".7" /></svg>People outside it, dot area by population</span>
+            <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="currentColor" /></svg>Region</span>
+            <span><svg width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor" /></svg>AWS Local Zone</span>
+            <span><svg width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" /></svg>Government cloud (separate account)</span>
+            <span>Hawaii and Alaska are inset at lower left.</span>
+          </div>
+          <noscript><p class="cov-lede">The coverage map needs JavaScript. The model and its inputs are described below.</p></noscript>
+        </section>
+
+        <section class="cov cov-cols">
+          <div>
+            <h3 class="cov-h">Who each metro serves</h3>
+            <p class="cov-lede">Each person counted once, at their nearest metro. Sorted by how many people that is. Pick a row to find it on the map.</p>
+            <div class="compare-wrap cov-scroll">
+              <table class="compare-table cov-table">
+                <thead><tr><th scope="col">Metro</th><th scope="col">Locations</th><th scope="col" class="n">Nearest for</th><th scope="col" class="n">Mean ping</th><th scope="col" class="n">Within budget</th></tr></thead>
+                <tbody id="cov-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="cov-notes">
+            <h3 class="cov-h">How the ping is estimated</h3>
+            <div><h4>Model</h4><p>Round trip = home connection delay + 2 × distance × route factor ÷ 200 km per ms, the speed of light in fibre. Distance is the great-circle distance to the nearest metro shown on the same landmass: people in Hawaii count only against Honolulu, Alaska has no locations, and no reach crosses between them and the contiguous states. A 10 ms budget on home fibre with 2× routes reaches 450 km.</p></div>
+            <div><h4>Population</h4><p>The 2020 Census population centre of every census tract, 331.4 million people in the 50 states and DC, grouped into quarter-degree cells. Puerto Rico is left out.</p></div>
+            <div><h4>Locations</h4><p>Every US entry in Karst's <a href="https://github.com/karst-net/karst/tree/main/server/management/internals/karst/cloudcatalog">cloud catalog</a>: commercial regions and AWS Local Zones, grouped into one node per metro. Government clouds (AWS GovCloud, Azure Government and DoD) are off by default, since they need separate accounts and Karst discovers regions with commercial credentials today. All of them sit in metros that already have commercial locations, so turning them on adds no reach unless regions or Local Zones are off.</p></div>
+            <div><h4>What it leaves out</h4><p>Router queueing, Wi-Fi in the home, and ISPs that hand traffic over at a distant interconnect. Measured pings usually run 1 to 3 ms above this model. The connection slider names typical delays: home fibre about 1 ms, cable 3 to 7 ms, 5G 8 to 15 ms, LTE 15 ms and up, so no LTE user is under 10 ms.</p></div>
+          </div>
+        </section>
+
+        <aside class="status-note" aria-label="What this map is and isn't">
+          <span class="status-pin">!</span>
+          <div>
+            <strong>A distance model, not a measurement.</strong>
+            <p>The rings assume traffic takes a route about as direct as the map. Real paths don't always: in a one-host test, Denver's AWS Local Zone came in four times faster than its parent region, while Boston's and Houston's were slower than theirs, likely because their internet traffic backhauls through the parent region. Use the map to shortlist metros, then measure from where your people are.</p>
+          </div>
+          <a href="https://github.com/karst-net/karst/blob/main/docs/measurements/local-zone-rtt-us-2026-10-18/README.md">Read the Local Zone measurement <span aria-hidden="true">→</span></a>
+        </aside>
+
+        <section class="statement">
+          <p class="eyebrow"><span></span> why distance matters</p>
+          <h2>Short fallback paths keep the post-quantum cost small.</h2>
+          <p>A direct mesh path is always the first choice. When a network blocks it, traffic falls back through an estavelle, and that detour is only as short as the nearest estavelle. Placing them where your people are keeps the fallback a few milliseconds away instead of a cross-country round trip.</p>
+          <div class="actions" style="margin-top:28px">
+            <a class="button button-primary" href="performance.html#mesh-performance">See the latency trade-off <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="scenarios.html">See where your mesh actually lives <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+      </main>
+
+      <footer><a class="brand" href="index.html#top"><img src="assets/karst_logo.png" alt="Karst — Explore, connect, secure" /></a><p>Explore · Connect · Secure</p><a href="https://github.com/karst-net/karst">GitHub <span aria-hidden="true">↗</span></a><span>© 2026 Karst</span></footer>
+    </div>
+    <script src="vendor/d3-array-3.2.4.min.js"></script>
+    <script src="vendor/d3-geo-3.1.1.min.js"></script>
+    <script src="vendor/topojson-client-3.1.0.min.js"></script>
+    <script src="coverage.js"></script>
+  </body>
+</html>
