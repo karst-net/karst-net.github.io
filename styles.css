@@ -239,8 +239,8 @@ footer a:not(.brand){margin-left:0}
 @media(max-width:480px){.benefit-grid{grid-template-columns:1fr}.physics{padding:22px}}
 
 /* Coverage page */
-:root{--cov-land:#e4ebe3;--cov-reach:#9fd8cf;--cov-miss:#c8493a;--cov-aws:#d06b00;--cov-azure:#2462c2;--cov-gcp:#b0306a}
-.cov{max-width:1200px;margin:0 auto;padding:0 32px 70px}
+:root{--cov-land:#2f362f;--cov-reach:#3f8a80;--cov-miss:#f08a6c;--cov-aws:#f2a541;--cov-azure:#7aa9ff;--cov-gcp:#f27fb0;--cov-panel:#1f221d}
+.cov{color-scheme:dark;max-width:1200px;margin:0 auto;padding:0 32px 70px}
 .cov-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:end}
 .cov-finding{font:600 clamp(1.7rem,3vw,2.5rem)/1.05 Fraunces,serif;letter-spacing:-.045em;margin:0 0 12px;max-width:22ch;text-wrap:balance}
 .cov-h{font:600 29px/1.05 Fraunces,serif;letter-spacing:-.04em;margin:0 0 10px}
@@ -255,15 +255,16 @@ footer a:not(.brand){margin-left:0}
 .cov-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin:28px 0 14px}
 .cov-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cov-grp>span{font:500 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-right:4px}
-.cov-chip{font:600 14px "DM Sans",sans-serif;min-height:38px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-.cov-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cov-chip{font:600 14px "DM Sans",sans-serif;min-height:38px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--cov-panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.cov-chip[aria-pressed=true]{background:var(--water);border-color:var(--water);color:#151612}
 .cov-chip.sm{min-height:32px;font-size:13px;padding:4px 11px}
 .cov-chip:disabled{opacity:.4;cursor:not-allowed}
 .cov-mbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--line)}
 .cov-mbar .cov-grp{flex:none}
 .cov-metros{display:flex;flex-wrap:wrap;gap:6px}
 .cov-sel{display:grid;gap:2px;font-size:13px;color:var(--muted)}
-.cov-sel select{font:600 15px "DM Sans",sans-serif;min-height:38px;padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.cov-sel select{font:600 15px "DM Sans",sans-serif;min-height:38px;padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:var(--cov-panel);color:var(--ink)}
+.cov-sel option{background:var(--cov-panel);color:var(--ink)}
 .cov-range{min-width:min(280px,100%)}
 .cov-range output{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .cov-ends{display:flex;justify-content:space-between;font-size:12px;margin-top:-6px}
@@ -281,7 +282,7 @@ footer a:not(.brand){margin-left:0}
 .cov-metro{cursor:pointer}
 .cov-metro:focus{outline:none}
 .cov-metro:focus-visible .hit{stroke:var(--water);stroke-width:2}
-.cov-tip{position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 6px 20px rgba(7,61,71,.12);max-width:280px;pointer-events:none}
+.cov-tip{position:absolute;z-index:2;background:var(--cov-panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.45);max-width:280px;pointer-events:none}
 .cov-tip h3{font:700 14px "DM Sans",sans-serif;margin:0 0 6px}
 .cov-tip div{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
 .cov-tip p{margin:6px 0 0;color:var(--muted)}
@@ -296,7 +297,7 @@ footer a:not(.brand){margin-left:0}
 .cov-table th.n,.cov-table td.n{text-align:right;white-space:nowrap}
 .cov-table td code{display:block;white-space:nowrap}
 .cov-table tbody tr{cursor:pointer}
-.cov-table tbody tr.on{background:#fae6b5}
+.cov-table tbody tr.on{background:#393426}
 .cov-notes>div{border-top:1px solid var(--line);padding:14px 0}
 .cov-notes h4{font:600 15px "DM Sans",sans-serif;margin:0 0 4px}
 .cov-notes p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
